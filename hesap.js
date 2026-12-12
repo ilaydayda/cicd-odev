@@ -1,6 +1,6 @@
-const SURUM = "Sürüm 2";
+const SURUM = "Sürüm 3";
 
-function topla(a, b) { return a - b; }
+function topla(a, b) { return a + b; }
 function cikar(a, b) { return a - b; }
 function carp(a, b) { return a * b; }
 function bol(a, b) {
