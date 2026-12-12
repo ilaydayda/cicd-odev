@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>CI/CD Hesap Makinesi</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2f7; display: flex;
+           justify-content: center; padding-top: 60px; }
+    .kutu { background: white; padding: 30px; border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.1); text-align: center; }
+    input { width: 80px; padding: 8px; font-size: 18px; margin: 5px; }
+    button { padding: 10px 16px; font-size: 18px; margin: 4px; cursor: pointer; }
+    #sonuc { font-size: 26px; margin-top: 15px; font-weight: bold; }
+    #surum { color: gray; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="kutu">
+    <h1>🧮 Hesap Makinesi</h1>
+    <input id="a" type="number" value="2">
+    <input id="b" type="number" value="3"><br>
+    <button onclick="hesapla('+')">+</button>
+    <button onclick="hesapla('-')">−</button>
+    <button onclick="hesapla('*')">×</button>
+    <button onclick="hesapla('/')">÷</button>
+    <div id="sonuc">Sonuç: -</div>
+    <div id="surum"></div>
+  </div>
+
+  <script src="hesap.js"></script>
+  <script>
+    document.getElementById("surum").textContent = SURUM;
+    function hesapla(islem) {
+      const a = Number(document.getElementById("a").value);
+      const b = Number(document.getElementById("b").value);
+      let s;
+      if (islem === "+") s = topla(a, b);
+      if (islem === "-") s = cikar(a, b);
+      if (islem === "*") s = carp(a, b);
+      if (islem === "/") s = bol(a, b);
+      document.getElementById("sonuc").textContent = "Sonuç: " + s;
+    }
+  </script>
+</body>
+</html>
